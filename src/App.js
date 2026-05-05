@@ -1,23 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import FeedbackForm from "./FeedbackForm";
+import FeedbackList from "./FeedbackList";
+import "./App.css";
 
 function App() {
+  const [feedbacks, setFeedbacks] = useState([]);
+
+  const addFeedback = (data) => {
+    setFeedbacks([data, ...feedbacks]); // latest on top
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      <h1 className="title">Student Feedback Portal</h1>
+
+      <div className="container">
+        <FeedbackForm onSubmitFeedback={addFeedback} />
+        <FeedbackList feedbackData={feedbacks} />
+      </div>
     </div>
   );
 }
